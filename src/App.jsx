@@ -116,7 +116,8 @@ function Home({ data, start, go }) {
     <main className="wrap home">
       <section className="hero">
         <div className="intro">
-          <h1>FE Civil practice, one question at a time.</h1>
+          <span className="eyebrow"><i />All 14 FE Civil knowledge areas</span>
+          <h1>FE Civil practice, <span className="g">one question at a time.</span></h1>
           <p className="lead">
             {QUESTIONS.length} original exam-style problems with fresh numbers on every attempt, worked solutions and
             Reference Handbook pointers. Practice untimed, or sit a timed block at the real exam pace of about{' '}
@@ -155,7 +156,7 @@ function Home({ data, start, go }) {
             <span>Exam share</span>
             <span>You</span>
           </div>
-          {TOPICS.map(t => {
+          {TOPICS.map((t, i) => {
             const a = byTopic[t.id]
             const p = a ? pct(a.ok, a.n) : null
             const n = QUESTIONS.filter(q => q.topic === t.id).length
@@ -163,6 +164,7 @@ function Home({ data, start, go }) {
               <button
                 key={t.id}
                 className={`area ${t.pilot ? '' : 'soon'}`}
+                style={{ '--i': i }}
                 disabled={!t.pilot}
                 onClick={() => go('setup', { topics: [t.id] })}
               >

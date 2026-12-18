@@ -1,19 +1,23 @@
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#ffffff, #0a0d18);
-  --ink: light-dark(#0b0b10, #eceef6);
-  --mut: light-dark(#5a5f72, #9aa1b8);
-  --line: light-dark(#dde2f0, #222a44);
-  --zone: light-dark(#eef2ff, #111833);
-  --card: light-dark(#ffffff, #0f1427);
-  --co: #1240e0;
-  --co2: light-dark(#1240e0, #6f8dff);
-  --good: light-dark(#0a7d43, #35c27a);
-  --goodz: light-dark(#e3f6ec, #0f2a1d);
-  --bad: light-dark(#c62828, #ff6b6b);
-  --badz: light-dark(#fdeaea, #331417);
-  --mid: light-dark(#b26a00, #f0b14a);
-  --head: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --bg: light-dark(#f7f6fc, #07061a);
+  --ink: light-dark(#110e2b, #eceaf8);
+  --mut: light-dark(#5d5a78, #a19dbf);
+  --line: light-dark(#e4e1f3, #25224a);
+  --zone: light-dark(#f0eefc, #131033);
+  --card: light-dark(#ffffff, #0e0c28);
+  --night: #0b0920;
+  --co: #5a45f0;
+  --co2: light-dark(#5a45f0, #9d8cff);
+  --pink: #ff5d8f;
+  --grad: linear-gradient(115deg, #4f5bff 0%, #9a46f0 52%, #ff5d8f 100%);
+  --good: light-dark(#0a7d4c, #3ad08a);
+  --goodz: light-dark(#e2f7ec, #0d2a20);
+  --bad: light-dark(#d1294b, #ff6f8c);
+  --badz: light-dark(#fdebef, #33121c);
+  --mid: light-dark(#b8630a, #ffb35c);
+  --shadow: 0 1px 2px #1b14501a, 0 8px 28px -12px #2a1d8a33;
+  --head: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
 }
 :root[data-theme=light] { color-scheme: light }
 :root[data-theme=dark] { color-scheme: dark }
@@ -249,3 +253,94 @@ nav .resume { background: #ffffff26; color: #fff; font-weight: 600 }
   .fig { padding: 6px; margin-inline: -8px }
   .fig text.lbl { font-size: 22px } .fig text.lbl.sm { font-size: 20px }
 }
+
+
+/* ================= theme: "dusk" (gradient glow, glass, motion) ================= */
+body { background: var(--bg); -webkit-font-smoothing: antialiased }
+h1, h2, h3 { letter-spacing: -.02em }
+h1 { font-weight: 800; letter-spacing: -.035em }
+::selection { background: #9a46f055 }
+
+/* glass header */
+.top { background: color-mix(in srgb, var(--night) 82%, transparent); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid #ffffff14 }
+.brand { font-weight: 700; letter-spacing: -.02em }
+.brand b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent }
+.mark { border: 0; background: var(--grad); border-radius: 10px; box-shadow: 0 0 0 1px #ffffff26 inset, 0 6px 18px -6px #9a46f0 }
+nav button { color: #c9c5e8; border-radius: 99px }
+nav button:hover { background: #ffffff14; color: #fff }
+nav button.on { background: #ffffff1c; color: #fff; box-shadow: inset 0 0 0 1px #ffffff2e }
+nav .resume { background: var(--grad); color: #fff }
+
+/* buttons: pills, gradient primary */
+.btn { border-radius: 99px; padding: 11px 22px; transition: transform .18s, box-shadow .18s, border-color .18s, background .18s }
+.btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow) }
+.btn.pri { background: var(--grad); background-size: 160% 100%; border-color: transparent; box-shadow: 0 8px 24px -10px #9a46f0 }
+.btn.pri:hover:not(:disabled) { background: var(--grad); background-size: 160% 100%; background-position: 100% 0; box-shadow: 0 12px 30px -10px #ff5d8f }
+.btn.big { border-radius: 16px }
+
+/* dashboard hero: dark stage with glow and dot grid */
+.home .hero {
+  --ink: #f2f0ff; --mut: #aaa6cc; --line: #ffffff1f; --zone: #ffffff0d; --card: #ffffff0a; --co2: #b8a9ff;
+  color: var(--ink); position: relative; isolation: isolate; overflow: hidden;
+  background: var(--night); border-radius: 28px; padding: clamp(22px, 4vw, 52px);
+  box-shadow: 0 30px 80px -40px #3b1fb0;
+}
+.home .hero::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(600px 380px at 8% 0%, #4f5bff55, transparent 70%),
+    radial-gradient(520px 360px at 95% 15%, #ff5d8f40, transparent 70%),
+    radial-gradient(700px 420px at 60% 110%, #9a46f044, transparent 70%);
+  animation: glow 14s ease-in-out infinite alternate;
+}
+.home .hero::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(#ffffff22 1px, transparent 1px); background-size: 22px 22px;
+  mask-image: linear-gradient(180deg, #000, transparent 85%); -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%);
+}
+@keyframes glow { from { transform: translate3d(0, 0, 0) scale(1) } to { transform: translate3d(-3%, 2%, 0) scale(1.08) } }
+.home h1 .g, .grad-t { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #d9d3ff; padding: 6px 12px 6px 8px; border-radius: 99px; background: #ffffff10; box-shadow: inset 0 0 0 1px #ffffff1f; margin-bottom: 18px }
+.eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: #3ad08a; box-shadow: 0 0 0 4px #3ad08a33; font-style: normal }
+.home .kpis { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line) }
+.home .kpis b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent }
+.home .btn:not(.pri) { background: #ffffff0f; border-color: #ffffff26; color: #fff }
+.home .facts { border-top: 1px solid var(--line) }
+.areas { background: #ffffff08; border: 1px solid #ffffff17; border-radius: 20px; backdrop-filter: blur(6px) }
+.area { border-radius: 12px; transition: transform .18s, background .18s, border-color .18s }
+.area:hover:not(:disabled) { background: #ffffff14; border-color: #ffffff30; transform: translateX(3px) }
+.home .bar { background: #ffffff17 }
+.bar .share, .prog span, .day span:not(.zero) { background: var(--grad) }
+.home .recent { margin-top: 12px }
+
+/* panels and cards */
+.panel, .qcard, .navgrid, .mbox { border-color: var(--line); border-radius: 20px; box-shadow: var(--shadow) }
+.seg button, .chips button, .choice, .cell { transition: transform .15s, border-color .15s, background .15s, box-shadow .15s }
+.seg button { border-radius: 16px }
+.seg button.on { border-color: transparent; background: linear-gradient(var(--card), var(--card)) padding-box, var(--grad) border-box; border: 1.5px solid transparent; box-shadow: 0 8px 24px -14px #9a46f0 }
+.chips button.on { background: var(--grad); border-color: transparent }
+.chips button:hover:not(.on) { border-color: var(--co2) }
+.choice { border-radius: 16px }
+.choice:hover { transform: translateY(-1px); box-shadow: var(--shadow) }
+.let { border-radius: 10px }
+.choice.sel { background: linear-gradient(var(--zone), var(--zone)) padding-box, var(--grad) border-box; border-color: transparent }
+.choice.sel .let { background: var(--grad) }
+.feedback { border-radius: 16px }
+.clock { border-radius: 99px; padding: 6px 16px }
+.prog { height: 6px }
+.cell { border-radius: 10px }
+.cell.cur { outline-color: #9a46f0 }
+.score { background: var(--night); color: #f2f0ff; position: relative; overflow: hidden; isolation: isolate; --mut: #aaa6cc; --ink: #f2f0ff }
+.score::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(500px 300px at 0% 0%, #4f5bff55, transparent 70%), radial-gradient(500px 300px at 100% 100%, #ff5d8f40, transparent 70%) }
+.score .big { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent }
+.subs, .review, .recent .rows { border-top-width: 1px }
+.fig { border-radius: 16px }
+
+/* entrance motion */
+@keyframes rise { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+main > section, main > .panel, .qcard, .score { animation: rise .55s cubic-bezier(.2, .7, .2, 1) both }
+main > :nth-child(2) { animation-delay: .06s } main > :nth-child(3) { animation-delay: .12s }
+.area { animation: rise .5s cubic-bezier(.2, .7, .2, 1) both }
+.area:nth-child(n+2) { animation-delay: calc(var(--i, 0) * 30ms) }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important } }
+@media (max-width: 600px) { .home .hero { border-radius: 22px; margin-inline: -6px } }
