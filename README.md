@@ -61,3 +61,9 @@ npm run dev       # local dev server
 npm run validate  # check all questions
 npm run build     # static build in dist/
 ```
+
+## Install on iPad / iPhone
+
+The app is deployed to GitHub Pages on every push to `main`
+(`https://ifeelix95.github.io/MyFElix/`). Open that link in Safari, tap **Share → Add to Home Screen**,
+and it runs full-screen like a native app, also offline.

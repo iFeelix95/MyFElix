@@ -31,11 +31,11 @@ small { font-size: 13px }
 sub, sup { font-size: .72em }
 .mut { color: var(--mut) }
 .small { font-size: 14px }
-.wrap { max-width: 1240px; margin: 0 auto; padding-inline: max(16px, 4vw) }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, 4vw, env(safe-area-inset-left, 0px)); padding-right: max(16px, 4vw, env(safe-area-inset-right, 0px)) }
 .good { color: var(--good) } .mid { color: var(--mid) } .low { color: var(--bad) } .none { color: var(--mut) }
 
 /* header strip */
-.top { background: var(--co); color: #fff; position: sticky; top: 0; z-index: 10 }
+.top { background: var(--co); color: #fff; position: sticky; top: 0; z-index: 10; padding-top: env(safe-area-inset-top, 0px) }
 .toprow { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; flex-wrap: wrap }
 .brand { display: flex; align-items: center; gap: 10px; background: none; border: 0; font: 600 22px var(--head); padding: 6px 0; color: #fff }
 .brand b { font-weight: 700; color: #b9c8ff }

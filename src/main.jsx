@@ -8,3 +8,8 @@ createRoot(document.getElementById('root')).render(
     <App />
   </StrictMode>,
 )
+
+// Offline/installable app (only when served from its own site, e.g. GitHub Pages)
+if ('serviceWorker' in navigator && location.hostname.endsWith('github.io')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}))
+}
