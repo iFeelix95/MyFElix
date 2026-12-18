@@ -344,3 +344,42 @@ main > :nth-child(2) { animation-delay: .06s } main > :nth-child(3) { animation-
 .area:nth-child(n+2) { animation-delay: calc(var(--i, 0) * 30ms) }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important } }
 @media (max-width: 600px) { .home .hero { border-radius: 22px; margin-inline: -6px } }
+
+/* answer choices: bordered feature grid with accent bar, slide and hover glow */
+.choices { gap: 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--card) }
+.choice {
+  position: relative; isolation: isolate; border: 0; border-radius: 0; background: transparent;
+  padding: 18px 22px 18px 26px; min-height: 64px; gap: 16px; box-shadow: none;
+}
+.choice + .choice { border-top: 1px solid var(--line) }
+@media (min-width: 760px) {
+  .qbody:not(.wide) .choices { grid-template-columns: 1fr 1fr }
+  .qbody:not(.wide) .choice:nth-child(2) { border-top: 0 }
+  .qbody:not(.wide) .choice:nth-child(even) { border-left: 1px solid var(--line) }
+}
+.choice::before {
+  content: ''; position: absolute; left: 0; top: 50%; width: 4px; height: 24px; transform: translateY(-50%);
+  border-radius: 0 99px 99px 0; background: var(--line); transition: height .2s, background .2s;
+}
+.choice::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--co2) 14%, transparent), transparent 75%);
+  transition: opacity .2s;
+}
+.choice .let, .choice .cv { transition: transform .2s }
+.choice:hover { transform: none; box-shadow: none }
+.choice:hover::after, .choice.sel::after { opacity: 1 }
+.choice:hover::before { height: 34px; background: var(--co2) }
+.choice:hover .let, .choice:hover .cv, .choice.sel .let, .choice.sel .cv { transform: translateX(6px) }
+.choice .let { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--mut) }
+.choice:hover .let { box-shadow: inset 0 0 0 1.5px var(--co2); color: var(--co2) }
+.choice.sel { background: transparent; border-color: transparent }
+.choice.sel::before { height: 70%; background: var(--grad) }
+.choice.sel .let { background: var(--grad); box-shadow: none; color: #fff }
+.choice.sel .cv { font-weight: 600 }
+.choice.right { background: var(--goodz) } .choice.right::before { height: 70%; background: var(--good) }
+.choice.right .let { background: var(--good); box-shadow: none; color: #fff }
+.choice.wrong { background: var(--badz) } .choice.wrong::before { height: 70%; background: var(--bad) }
+.choice.wrong .let { background: var(--bad); box-shadow: none; color: #fff }
+.choice.right::after, .choice.wrong::after { opacity: 0 }
+@media (prefers-reduced-motion: reduce) { .choice .let, .choice .cv, .choice::before { transition: none } }

@@ -415,7 +415,7 @@ function Session({ s, update, finish, quit }) {
               return (
                 <button key={k} className={cls} role="radio" aria-checked={chosen === k} onClick={() => pick(k)}>
                   <span className="let">{LETTERS[k]}</span>
-                  <span><Rich text={c.text} /></span>
+                  <span className="cv"><Rich text={c.text} /></span>
                 </button>
               )
             })}
