@@ -9,6 +9,7 @@ export const helpers = {
   asind: x => Math.asin(x) / D2R, acosd: x => Math.acos(x) / D2R, atand: x => Math.atan(x) / D2R,
   atan2d: (y, x) => Math.atan2(y, x) / D2R,
   round: (x, n = 0) => Math.round(x * 10 ** n) / 10 ** n,
+  ceil: Math.ceil, floor: Math.floor,
 }
 
 const cache = new Map()
@@ -129,6 +130,8 @@ export function instantiate(q, seed) {
     for (const w of q.wrong) if (list.length < 4) push(ev(w, scope), false)
     fallbacks = 4 - list.length
     for (const f of FALLBACK) if (list.length < 4) push(ans * f, false)
+    const step = 10 ** -(q.dec ?? 2)
+    for (const k of [1, -1, 2, -2, 3, -3, 5, -5]) if (list.length < 4) push(ans + k * Math.max(step, Math.abs(ans) * 0.05), false)
     list.sort((a, b) => a.v - b.v)
     choices = list.map(({ text, correct }) => ({ text, correct }))
   }

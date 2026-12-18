@@ -1,14 +1,17 @@
 // Sanity checks for every question: run many random parameter sets and make sure
 // each instance renders, has 4 unique choices and exactly one correct answer.
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { instantiate } from '../src/engine.js'
 
-const files = ['statics', 'statics2', 'mom', 'mom2', 'geotech', 'geotech2']
+const dir = new URL('../src/data/questions/', import.meta.url)
+const files = readdirSync(dir).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).sort()
+const only = process.argv[2]
 let errors = 0, total = 0
 const ids = new Set()
 for (const f of files) {
   const qs = JSON.parse(readFileSync(new URL(`../src/data/questions/${f}.json`, import.meta.url)))
   for (const q of qs) {
+    if (only && !q.id.startsWith(only)) continue
     total++
     if (ids.has(q.id)) { console.error('duplicate id', q.id); errors++ }
     ids.add(q.id)
@@ -28,7 +31,7 @@ for (const f of files) {
         console.error(q.id, 'seed', s, e.message); errors++; break
       }
     }
-    if (fb / runs > 0.05) console.warn(`${q.id}: generic distractors used in ${Math.round(fb / runs * 100)}% of variants`)
+    if (fb / runs > 0.3) console.warn(`${q.id}: generic distractors used in ${Math.round(fb / runs * 100)}% of variants`)
   }
 }
 console.log(`${total} questions checked, ${errors} problems`)

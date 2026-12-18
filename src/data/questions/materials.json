@@ -1,0 +1,433 @@
+[
+{
+"id": "MT01",
+"topic": "materials",
+"sub": "Properties",
+"diff": 1,
+"params": {
+"fc": [
+3000,
+8000,
+500
+]
+},
+"stem": "Using the ACI expression for normal-weight concrete, the modulus of elasticity of concrete with f'_{c} = [[fc]] psi is most nearly:",
+"answer": "57000*sqrt(fc)/1000",
+"unit": "ksi",
+"dec": 0,
+"wrong": [
+"57000*fc/1e6",
+"4700*sqrt(fc)/1000",
+"57000*sqrt(fc)/1e5"
+],
+"solution": [
+"E_{c} = 57,000√f'_{c} (psi) = 57,000√[[fc]] = [[57000*sqrt(fc)|0]] psi = [[57000*sqrt(fc)/1000|0]] ksi"
+],
+"ref": "Materials: concrete modulus of elasticity"
+},
+{
+"id": "MT02",
+"topic": "materials",
+"sub": "Concrete and asphalt mix design",
+"diff": 2,
+"params": {
+"c": [
+400,
+800,
+20
+],
+"w": [
+0.38,
+0.6,
+0.02
+]
+},
+"stem": "A concrete mix uses [[c]] lb of cement per cubic yard with a water/cement ratio of [[w]]. The mixing water required per cubic yard is most nearly:",
+"answer": "c*w/8.34",
+"unit": "gal",
+"dec": 1,
+"wrong": [
+"c*w",
+"c/w/8.34",
+"c*w/62.4"
+],
+"solution": [
+"Water weight = w/c × cement = [[w]] × [[c]] = [[c*w|1]] lb",
+"Gallons = lb/8.34 = [[c*w/8.34|1]] gal"
+],
+"ref": "Materials: concrete mix design (w/c ratio)"
+},
+{
+"id": "MT03",
+"topic": "materials",
+"sub": "Concrete and asphalt mix design",
+"diff": 3,
+"params": {
+"W": [
+1200,
+2000,
+50
+],
+"mc": [
+2,
+7,
+0.5
+],
+"ab": [
+0.5,
+2,
+0.25
+]
+},
+"where": "mc>ab",
+"stem": "A batch uses [[W]] lb of sand (SSD basis). The stockpile sand has a total moisture content of [[mc]]% and an absorption of [[ab]]%. The mixing water should be reduced by most nearly:",
+"answer": "W*(mc-ab)/100",
+"unit": "lb",
+"dec": 1,
+"wrong": [
+"W*mc/100",
+"W*ab/100",
+"W*(mc+ab)/100"
+],
+"solution": [
+"Only free (surface) water beyond absorption adds to the mix: free moisture = [[mc]] − [[ab]] = [[mc-ab]]%",
+"Reduction ≈ [[W]] × [[(mc-ab)/100|4]] = [[W*(mc-ab)/100|1]] lb (and add that much wet sand)"
+],
+"ref": "Materials: aggregate moisture corrections"
+},
+{
+"id": "MT04",
+"topic": "materials",
+"sub": "Concrete and asphalt mix design",
+"diff": 1,
+"stem": "Concrete mix-design proportions for aggregates are normally based on which moisture condition?",
+"choices": [
+"Saturated surface-dry (SSD)",
+"Oven-dry",
+"Air-dry",
+"Wet (free water on surface)"
+],
+"correct": 0,
+"solution": [
+"SSD aggregate neither absorbs mix water nor contributes free water, so it's the reference state. (Hot-mix asphalt design uses oven-dry aggregate.)"
+],
+"ref": "Materials: aggregate moisture states"
+},
+{
+"id": "MT05",
+"topic": "materials",
+"sub": "Concrete and asphalt mix design",
+"diff": 1,
+"stem": "Increasing the water-cement ratio of a concrete mix (all else equal) will:",
+"choices": [
+"Decrease strength and durability while increasing workability",
+"Increase strength and durability",
+"Decrease workability and increase strength",
+"Have no effect on strength"
+],
+"correct": 0,
+"solution": [
+"Abrams' law: strength drops as w/c rises because extra water leaves capillary pores."
+],
+"ref": "Materials: concrete properties"
+},
+{
+"id": "MT06",
+"topic": "materials",
+"sub": "Concrete and asphalt mix design",
+"diff": 1,
+"stem": "Air entrainment is added to concrete primarily to:",
+"choices": [
+"Improve resistance to freeze-thaw damage",
+"Increase compressive strength",
+"Speed up setting",
+"Reduce the unit weight for lightweight concrete"
+],
+"correct": 0,
+"solution": [
+"Microscopic air bubbles relieve pressure from freezing water. Strength drops slightly (about 5% per 1% air)."
+],
+"ref": "Materials: admixtures"
+},
+{
+"id": "MT07",
+"topic": "materials",
+"sub": "Test methods",
+"diff": 1,
+"params": {
+"P": [
+80,
+180,
+5
+],
+"d": [
+4,
+6,
+2
+]
+},
+"stem": "A [[d]] in. × [[2*d]] in. concrete cylinder fails at a load of [[P]] kips. Its compressive strength is most nearly:",
+"answer": "P*1000/(pi*d**2/4)",
+"unit": "psi",
+"dec": 0,
+"wrong": [
+"P*1000/(pi*d**2)",
+"P*1000/(d*2*d)",
+"P*1000/(pi*d**2/2)"
+],
+"solution": [
+"A = πd²/4 = [[pi*d**2/4|2]] in²",
+"f'_{c} = P/A = [[P*1000/(pi*d**2/4)|0]] psi"
+],
+"ref": "Materials: compression test"
+},
+{
+"id": "MT08",
+"topic": "materials",
+"sub": "Test methods",
+"diff": 2,
+"params": {
+"P": [
+8,
+20,
+1
+],
+"L": [
+18,
+24,
+6
+],
+"b": [
+6,
+6,
+1
+],
+"d": [
+6,
+6,
+1
+]
+},
+"stem": "A [[b]] in. × [[d]] in. plain concrete beam on an [[L]] in. span is tested with third-point loading and fails at a total load of [[P]] kips. The modulus of rupture is most nearly:",
+"answer": "P*1000*L/(b*d**2)",
+"unit": "psi",
+"dec": 0,
+"wrong": [
+"3*P*1000*L/(2*b*d**2)",
+"P*1000*L/(2*b*d**2)",
+"P*1000/(b*d)"
+],
+"solution": [
+"Third-point loading: f_{r} = PL/(bd²)",
+"= [[P*1000]]([[L]])/([[b]] × [[d**2]]) = [[P*1000*L/(b*d**2)|0]] psi"
+],
+"ref": "Materials: flexural test (modulus of rupture)"
+},
+{
+"id": "MT09",
+"topic": "materials",
+"sub": "Test methods",
+"diff": 1,
+"stem": "The slump test of fresh concrete measures:",
+"choices": [
+"Consistency (workability)",
+"Air content",
+"Compressive strength",
+"Setting time"
+],
+"correct": 0,
+"solution": [
+"Slump measures how much a cone of fresh concrete settles, an index of consistency/workability."
+],
+"ref": "Materials: fresh concrete tests"
+},
+{
+"id": "MT10",
+"topic": "materials",
+"sub": "Test methods",
+"diff": 1,
+"stem": "The Charpy V-notch test is used to evaluate a steel's:",
+"choices": [
+"Impact toughness and ductile-to-brittle transition",
+"Hardness",
+"Fatigue limit",
+"Creep rate"
+],
+"correct": 0,
+"solution": [
+"A swinging pendulum breaks a notched bar; the absorbed energy measures toughness, often at several temperatures."
+],
+"ref": "Materials: impact testing"
+},
+{
+"id": "MT11",
+"topic": "materials",
+"sub": "Properties",
+"diff": 1,
+"stem": "For a ductile steel, which of these properties is directly read from the slope of the initial straight portion of the stress-strain curve?",
+"choices": [
+"Modulus of elasticity",
+"Yield strength",
+"Ultimate tensile strength",
+"Percent elongation"
+],
+"correct": 0,
+"solution": [
+"E = Δσ/Δε in the linear-elastic region. For all structural steels E ≈ 29,000 ksi regardless of strength grade."
+],
+"ref": "Materials: stress-strain diagram"
+},
+{
+"id": "MT12",
+"topic": "materials",
+"sub": "Properties",
+"diff": 1,
+"stem": "Wood is described as orthotropic because:",
+"choices": [
+"Its mechanical properties differ along three mutually perpendicular directions (longitudinal, radial, tangential)",
+"It has the same properties in every direction",
+"It is weaker in compression than in tension in all directions",
+"It has no defined yield point"
+],
+"correct": 0,
+"solution": [
+"Grain orientation makes wood much stronger and stiffer parallel to grain than across it."
+],
+"ref": "Materials: wood properties"
+},
+{
+"id": "MT13",
+"topic": "materials",
+"sub": "Properties",
+"diff": 2,
+"stem": "Long-term deformation of concrete under sustained load is called:",
+"choices": [
+"Creep",
+"Shrinkage",
+"Fatigue",
+"Relaxation"
+],
+"correct": 0,
+"solution": [
+"Creep grows with sustained stress over time. Shrinkage occurs without load from moisture loss; relaxation is stress loss at constant strain (e.g., prestressing steel)."
+],
+"ref": "Materials: time-dependent behavior"
+},
+{
+"id": "MT14",
+"topic": "materials",
+"sub": "Properties",
+"diff": 2,
+"stem": "When steel and zinc are connected in the presence of an electrolyte, which corrodes preferentially?",
+"choices": [
+"Zinc, because it is more anodic",
+"Steel, because it is more anodic",
+"Both corrode at the same rate",
+"Neither, because they protect each other equally"
+],
+"correct": 0,
+"solution": [
+"In the galvanic series zinc is anodic to steel, so it sacrifices itself; this is why galvanizing protects steel."
+],
+"ref": "Materials: corrosion"
+},
+{
+"id": "MT15",
+"topic": "materials",
+"sub": "Properties",
+"diff": 1,
+"params": {
+"L": [
+20,
+100,
+10
+],
+"dT": [
+20,
+80,
+10
+]
+},
+"stem": "A [[L]] m concrete pavement segment (α = 10 × 10⁻⁶ /°C) experiences a temperature drop of [[dT]]°C. If unrestrained, its shortening is most nearly:",
+"answer": "10e-6*dT*L*1000",
+"unit": "mm",
+"dec": 1,
+"wrong": [
+"10e-6*dT*L",
+"12e-6*dT*L*1000",
+"10e-6*dT*L*100"
+],
+"solution": [
+"δ = αΔTL = 10×10⁻⁶ × [[dT]] × [[L*1000]] mm = [[10e-6*dT*L*1000|1]] mm"
+],
+"ref": "Materials: thermal expansion"
+},
+{
+"id": "MT16",
+"topic": "materials",
+"sub": "Properties",
+"diff": 1,
+"stem": "Reinforcing steel works well in concrete for all of the following reasons EXCEPT:",
+"choices": [
+"Steel has a much higher fire resistance than concrete",
+"Steel and concrete have similar coefficients of thermal expansion",
+"Concrete's alkalinity protects steel from corrosion",
+"Deformed bars bond well to concrete"
+],
+"correct": 0,
+"solution": [
+"Steel actually loses strength faster in fire; concrete cover protects it. The other three are the classic reasons RC works."
+],
+"ref": "Materials: reinforced concrete"
+},
+{
+"id": "MT17",
+"topic": "materials",
+"sub": "Concrete and asphalt mix design",
+"diff": 1,
+"stem": "In hot-mix asphalt, the Marshall or Superpave design method is used primarily to determine:",
+"choices": [
+"The optimum asphalt binder content",
+"The aggregate's specific gravity",
+"The pavement thickness",
+"The compaction temperature only"
+],
+"correct": 0,
+"solution": [
+"Mix design finds the binder content meeting air voids, VMA, VFA and stability criteria. Thickness is a structural design question."
+],
+"ref": "Materials: asphalt mix design"
+},
+{
+"id": "MT18",
+"topic": "materials",
+"sub": "Properties",
+"diff": 2,
+"params": {
+"fy": [
+36,
+65,
+1
+],
+"e": [
+0.0012,
+0.0024,
+0.0002
+]
+},
+"stem": "A steel bar (E = 29,000 ksi, F_{y} = [[fy]] ksi) is strained to [[e|4]] in tension. The stress in the bar is most nearly:",
+"answer": "min(29000*e,fy)",
+"unit": "ksi",
+"dec": 1,
+"wrong": [
+"max(29000*e,fy)*1.1",
+"fy*0.9",
+"29000*e/2"
+],
+"solution": [
+"Elastic stress = Eε = 29,000 × [[e|4]] = [[29000*e|1]] ksi",
+"[[29000*e>fy?'That exceeds Fy, so the bar has yielded (elastic-perfectly-plastic): σ = Fy':'That is below Fy, so the bar is elastic']]: σ = [[min(29000*e,fy)|1]] ksi"
+],
+"ref": "Materials: stress-strain behavior of steel"
+}
+]

@@ -17,15 +17,24 @@ Progress is stored in the browser's localStorage, on the device you use.
 
 ## Content
 
-Pilot: 188 original question templates written in FE style (not copied from NCEES or any prep provider):
+419 original question templates covering all 14 NCEES FE Civil knowledge areas, written in FE style (not copied from NCEES or any prep provider). Most templates are parameterized, so every attempt can draw fresh numbers.
 
 | Knowledge area | Questions |
 | --- | --- |
+| Mathematics and Statistics | 20 |
+| Ethics and Professional Practice | 15 |
+| Engineering Economics | 18 |
 | Statics | 60 |
+| Dynamics | 20 |
 | Mechanics of Materials | 61 |
+| Materials | 18 |
+| Fluid Mechanics | 20 |
+| Surveying | 24 |
+| Water Resources and Environmental | 28 |
+| Structural Engineering | 24 |
 | Geotechnical Engineering | 67 |
-
-The other 11 knowledge areas of the NCEES FE Civil specification are listed in the app and marked "coming soon".
+| Transportation Engineering | 23 |
+| Construction Engineering | 21 |
 
 ## Question format
 

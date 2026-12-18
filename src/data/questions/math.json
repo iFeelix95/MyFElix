@@ -1,0 +1,803 @@
+[
+{
+"id": "MA01",
+"topic": "math",
+"sub": "Analytic geometry",
+"diff": 1,
+"params": {
+"x1": [
+-4,
+4,
+1
+],
+"y1": [
+-4,
+4,
+1
+],
+"x2": [
+5,
+10,
+1
+],
+"y2": [
+5,
+12,
+1
+]
+},
+"stem": "A straight line passes through ([[x1]], [[y1]]) and ([[x2]], [[y2]]). Its slope is most nearly:",
+"answer": "(y2-y1)/(x2-x1)",
+"dec": 3,
+"wrong": [
+"(x2-x1)/(y2-y1)",
+"(y2+y1)/(x2+x1)",
+"-(y2-y1)/(x2-x1)"
+],
+"where": "y2-y1!=x2-x1",
+"solution": [
+"m = (y₂ − y₁)/(x₂ − x₁) = ([[y2]] − ([[y1]]))/([[x2]] − ([[x1]])) = [[(y2-y1)/(x2-x1)|3]]"
+],
+"ref": "Mathematics: straight line"
+},
+{
+"id": "MA02",
+"topic": "math",
+"sub": "Analytic geometry",
+"diff": 1,
+"params": {
+"h": [
+-5,
+5,
+1
+],
+"k": [
+-5,
+5,
+1
+],
+"px": [
+1,
+8,
+1
+],
+"py": [
+1,
+8,
+1
+]
+},
+"where": "(px-h)**2+(py-k)**2>0",
+"stem": "A circle is centered at ([[h]], [[k]]) and passes through ([[px]], [[py]]). Its radius is most nearly:",
+"answer": "sqrt((px-h)**2+(py-k)**2)",
+"dec": 3,
+"wrong": [
+"(px-h)**2+(py-k)**2",
+"abs(px-h)+abs(py-k)",
+"sqrt(px**2+py**2)"
+],
+"solution": [
+"r = √((x − h)² + (y − k)²) = √([[(px-h)**2]] + [[(py-k)**2]]) = [[sqrt((px-h)**2+(py-k)**2)|3]]",
+"Equation: (x − h)² + (y − k)² = [[(px-h)**2+(py-k)**2]]"
+],
+"ref": "Mathematics: conic sections (circle)"
+},
+{
+"id": "MA03",
+"topic": "math",
+"sub": "Analytic geometry",
+"diff": 2,
+"params": {
+"a": [
+1,
+5,
+1
+],
+"b": [
+-6,
+6,
+1
+],
+"c": [
+-9,
+-1,
+1
+]
+},
+"calc": {
+"D": "b**2-4*a*c",
+"x1": "(-b+sqrt(b**2-4*a*c))/(2*a)"
+},
+"stem": "The larger root of [[a]]x² + ([[b]])x + ([[c]]) = 0 is most nearly:",
+"answer": "x1",
+"dec": 3,
+"wrong": [
+"(-b-sqrt(D))/(2*a)",
+"(b+sqrt(D))/(2*a)",
+"(-b+sqrt(D))/a"
+],
+"solution": [
+"x = [−b ± √(b² − 4ac)]/(2a), discriminant = [[D]]",
+"x = ([[-b]] + [[sqrt(D)|4]])/[[2*a]] = [[x1|3]]"
+],
+"ref": "Mathematics: quadratic equation"
+},
+{
+"id": "MA04",
+"topic": "math",
+"sub": "Analytic geometry",
+"diff": 1,
+"params": {
+"b": [
+20,
+80,
+5
+],
+"h": [
+10,
+40,
+5
+]
+},
+"stem": "A right triangle has legs of [[b]] ft and [[h]] ft. The angle opposite the [[h]] ft leg is most nearly:",
+"answer": "atand(h/b)",
+"unit": "°",
+"dec": 2,
+"wrong": [
+"atand(b/h)",
+"asind(h/b)",
+"atand(h/b)*pi/180"
+],
+"where": "b!=h",
+"solution": [
+"tan θ = opposite/adjacent = [[h]]/[[b]]",
+"θ = [[atand(h/b)|2]]°"
+],
+"ref": "Mathematics: trigonometry"
+},
+{
+"id": "MA05",
+"topic": "math",
+"sub": "Analytic geometry",
+"diff": 2,
+"params": {
+"a": [
+20,
+60,
+5
+],
+"b": [
+30,
+70,
+5
+],
+"C": [
+30,
+120,
+5
+]
+},
+"calc": {
+"c": "sqrt(a**2+b**2-2*a*b*cosd(C))"
+},
+"stem": "In a triangle, two sides are [[a]] m and [[b]] m with an included angle of [[C]]°. The third side is most nearly:",
+"answer": "c",
+"unit": "m",
+"dec": 2,
+"wrong": [
+"sqrt(a**2+b**2)",
+"sqrt(a**2+b**2+2*a*b*cosd(C))",
+"a*sind(C)/sind(180-C)"
+],
+"where": "C!=90",
+"solution": [
+"Law of cosines: c² = a² + b² − 2ab cos C",
+"c = √([[a**2]] + [[b**2]] − 2([[a]])([[b]]) cos [[C]]°) = [[c|2]] m"
+],
+"ref": "Mathematics: law of cosines"
+},
+{
+"id": "MA06",
+"topic": "math",
+"sub": "Calculus",
+"diff": 2,
+"params": {
+"a": [
+1,
+5,
+1
+],
+"b": [
+1,
+4,
+1
+],
+"x0": [
+0.5,
+2,
+0.5
+]
+},
+"stem": "For f(x) = [[a]]x³ e^{[[b]]x}, the derivative f′(x) evaluated at x = [[x0]] is most nearly:",
+"answer": "a*exp(b*x0)*(3*x0**2+b*x0**3)",
+"dec": 2,
+"wrong": [
+"3*a*x0**2*exp(b*x0)",
+"a*b*x0**3*exp(b*x0)",
+"a*exp(b*x0)*(3*x0**2-b*x0**3)"
+],
+"solution": [
+"Product rule: f′ = a(3x²)e^{bx} + ax³(b e^{bx}) = a e^{bx}(3x² + bx³)",
+"At x = [[x0]]: f′ = [[a*exp(b*x0)*(3*x0**2+b*x0**3)|2]]"
+],
+"ref": "Mathematics: differential calculus (product rule)"
+},
+{
+"id": "MA07",
+"topic": "math",
+"sub": "Calculus",
+"diff": 2,
+"params": {
+"k": [
+1,
+6,
+1
+],
+"m": [
+1,
+4,
+1
+]
+},
+"calc": {
+"A": "(k+m)**3/6"
+},
+"stem": "The area enclosed between the parabola y = x² and the line y = ([[k-m]])x + [[k*m]] is most nearly:",
+"answer": "A",
+"unit": "units²",
+"dec": 2,
+"wrong": [
+"(k+m)**3/3",
+"(k+m)**2/2",
+"(k+m)**3/12"
+],
+"solution": [
+"Intersections: x² = ([[k-m]])x + [[k*m]] → (x − [[k]])(x + [[m]]) = 0 → x = −[[m]] and x = [[k]]",
+"A = ∫ (line − parabola) dx from −[[m]] to [[k]] = (k + m)³/6",
+"A = [[A|2]]"
+],
+"ref": "Mathematics: integral calculus, area between curves"
+},
+{
+"id": "MA08",
+"topic": "math",
+"sub": "Calculus",
+"diff": 1,
+"params": {
+"a": [
+1,
+6,
+1
+],
+"b": [
+2,
+10,
+1
+],
+"c": [
+0,
+10,
+1
+],
+"x0": [
+1,
+5,
+1
+]
+},
+"stem": "The slope of the curve y = [[a]]x³ − [[b]]x + [[c]] at x = [[x0]] is most nearly:",
+"answer": "3*a*x0**2-b",
+"dec": 0,
+"wrong": [
+"a*x0**3-b*x0+c",
+"3*a*x0-b",
+"a*x0**2-b"
+],
+"solution": [
+"dy/dx = 3ax² − b",
+"At x = [[x0]]: 3([[a]])([[x0**2]]) − [[b]] = [[3*a*x0**2-b]]"
+],
+"ref": "Mathematics: derivatives",
+"where": "abs(3*a*x0**2-b)>=4"
+},
+{
+"id": "MA09",
+"topic": "math",
+"sub": "Calculus",
+"diff": 2,
+"params": {
+"P": [
+200,
+1200,
+100
+]
+},
+"stem": "A rectangular yard is fenced on three sides with [[P]] ft of fence; the fourth side is a wall. The maximum enclosed area is most nearly:",
+"answer": "P**2/8",
+"unit": "ft²",
+"dec": 0,
+"wrong": [
+"P**2/16",
+"P**2/9",
+"P**2/4"
+],
+"solution": [
+"Two sides x and one side P − 2x: A = x(P − 2x)",
+"dA/dx = P − 4x = 0 → x = P/4 = [[P/4]] ft",
+"A_{max} = (P/4)(P/2) = P²/8 = [[P**2/8|0]] ft²"
+],
+"ref": "Mathematics: maxima and minima"
+},
+{
+"id": "MA10",
+"topic": "math",
+"sub": "Vectors",
+"diff": 1,
+"params": {
+"a1": [
+-5,
+5,
+1
+],
+"a2": [
+-5,
+5,
+1
+],
+"a3": [
+-5,
+5,
+1
+],
+"b1": [
+-5,
+5,
+1
+],
+"b2": [
+-5,
+5,
+1
+],
+"b3": [
+-5,
+5,
+1
+]
+},
+"where": "a1*b1+a2*b2+a3*b3!=0 && (a1*b1+a2*b2+a3*b3)!=(a1*b1-a2*b2+a3*b3)",
+"stem": "For A = [[a1]]i + [[a2]]j + [[a3]]k and B = [[b1]]i + [[b2]]j + [[b3]]k, the dot product A · B is:",
+"answer": "a1*b1+a2*b2+a3*b3",
+"dec": 0,
+"wrong": [
+"a1*b1-a2*b2+a3*b3",
+"a1*b1+a2*b2+a3*b3+3",
+"abs(a1*b1)+abs(a2*b2)+abs(a3*b3)+1"
+],
+"solution": [
+"A · B = a₁b₁ + a₂b₂ + a₃b₃ = [[a1*b1]] + [[a2*b2]] + [[a3*b3]] = [[a1*b1+a2*b2+a3*b3]]"
+],
+"ref": "Mathematics: vectors, dot product"
+},
+{
+"id": "MA11",
+"topic": "math",
+"sub": "Vectors",
+"diff": 2,
+"params": {
+"a1": [
+1,
+6,
+1
+],
+"a2": [
+-4,
+4,
+1
+],
+"b1": [
+-4,
+4,
+1
+],
+"b2": [
+1,
+6,
+1
+]
+},
+"calc": {
+"th": "acosd((a1*b1+a2*b2)/(sqrt(a1**2+a2**2)*sqrt(b1**2+b2**2)))"
+},
+"where": "abs(a1*b1+a2*b2)>0 && abs(a1*b2-a2*b1)>0 && abs(th-90)>5 && abs(th-60)>3 && abs(th-45)>3",
+"stem": "The angle between the vectors A = [[a1]]i + [[a2]]j and B = [[b1]]i + [[b2]]j is most nearly:",
+"answer": "th",
+"unit": "°",
+"dec": 1,
+"wrong": [
+"180-th",
+"90-th",
+"th/2"
+],
+"solution": [
+"cos θ = A·B/(|A||B|) = [[a1*b1+a2*b2]]/([[sqrt(a1**2+a2**2)|3]] × [[sqrt(b1**2+b2**2)|3]])",
+"θ = [[th|1]]°"
+],
+"ref": "Mathematics: vectors"
+},
+{
+"id": "MA12",
+"topic": "math",
+"sub": "Vectors",
+"diff": 2,
+"params": {
+"a1": [
+1,
+5,
+1
+],
+"a2": [
+-3,
+3,
+1
+],
+"a3": [
+0,
+4,
+1
+],
+"b1": [
+-3,
+3,
+1
+],
+"b2": [
+1,
+5,
+1
+],
+"b3": [
+0,
+4,
+1
+]
+},
+"calc": {
+"cx": "a2*b3-a3*b2",
+"cy": "a3*b1-a1*b3",
+"cz": "a1*b2-a2*b1"
+},
+"where": "sqrt((a2*b3-a3*b2)**2+(a3*b1-a1*b3)**2+(a1*b2-a2*b1)**2)>1",
+"stem": "For A = ([[a1]], [[a2]], [[a3]]) and B = ([[b1]], [[b2]], [[b3]]), the magnitude of A × B is most nearly:",
+"answer": "sqrt(cx**2+cy**2+cz**2)",
+"dec": 2,
+"wrong": [
+"abs(a1*b1+a2*b2+a3*b3)",
+"sqrt(a1**2+a2**2+a3**2)*sqrt(b1**2+b2**2+b3**2)",
+"abs(cx)+abs(cy)+abs(cz)"
+],
+"solution": [
+"A × B = ([[cx]], [[cy]], [[cz]])",
+"|A × B| = √([[cx**2]] + [[cy**2]] + [[cz**2]]) = [[sqrt(cx**2+cy**2+cz**2)|2]]"
+],
+"ref": "Mathematics: vectors, cross product"
+},
+{
+"id": "MA13",
+"topic": "math",
+"sub": "Statistics",
+"diff": 2,
+"params": {
+"x1": [
+3800,
+4200,
+50
+],
+"x2": [
+3800,
+4200,
+50
+],
+"x3": [
+3900,
+4400,
+50
+],
+"x4": [
+4000,
+4600,
+50
+],
+"x5": [
+3700,
+4300,
+50
+]
+},
+"calc": {
+"m": "(x1+x2+x3+x4+x5)/5",
+"s": "sqrt(((x1-(x1+x2+x3+x4+x5)/5)**2+(x2-(x1+x2+x3+x4+x5)/5)**2+(x3-(x1+x2+x3+x4+x5)/5)**2+(x4-(x1+x2+x3+x4+x5)/5)**2+(x5-(x1+x2+x3+x4+x5)/5)**2)/4)"
+},
+"where": "s>40",
+"stem": "Five concrete cylinders break at [[x1]], [[x2]], [[x3]], [[x4]], and [[x5]] psi. The sample standard deviation is most nearly:",
+"answer": "s",
+"unit": "psi",
+"dec": 0,
+"wrong": [
+"s*sqrt(4/5)",
+"s**2/100",
+"s*sqrt(5/4)*1.2"
+],
+"solution": [
+"Mean = [[m|1]] psi",
+"s = √[Σ(x − x̄)²/(n − 1)] with n − 1 = 4",
+"s = [[s|0]] psi (dividing by n gives the population value [[s*sqrt(4/5)|0]] psi, a classic trap)"
+],
+"ref": "Mathematics: statistics, standard deviation"
+},
+{
+"id": "MA14",
+"topic": "math",
+"sub": "Statistics",
+"diff": 2,
+"params": {
+"mu": [
+4000,
+5000,
+100
+],
+"sd": [
+300,
+600,
+50
+],
+"z": [
+1,
+2,
+0.5
+]
+},
+"calc": {
+"x": "mu-z*sd"
+},
+"stem": "Concrete strength is normally distributed with mean [[mu]] psi and standard deviation [[sd]] psi. The probability that a test falls below [[x]] psi is most nearly:",
+"answer": "z==1?15.87:z==1.5?6.68:2.28",
+"unit": "%",
+"dec": 2,
+"wrong": [
+"z==1?31.74:z==1.5?13.36:4.55",
+"z==1?84.13:z==1.5?93.32:97.72",
+"z==1?34.13:z==1.5?43.32:47.72"
+],
+"solution": [
+"z = (x − μ)/σ = ([[x]] − [[mu]])/[[sd]] = −[[z]]",
+"From the unit normal table: P(Z < −[[z]]) = 1 − Φ([[z]]) = [[z==1?15.87:z==1.5?6.68:2.28]]%"
+],
+"ref": "Mathematics: normal distribution"
+},
+{
+"id": "MA15",
+"topic": "math",
+"sub": "Statistics",
+"diff": 2,
+"params": {
+"n": [
+4,
+8,
+1
+],
+"p": [
+0.05,
+0.2,
+0.05
+]
+},
+"stem": "Each of [[n]] independent test specimens has a [[p*100|0]]% chance of failing. The probability that exactly one fails is most nearly:",
+"answer": "n*p*(1-p)**(n-1)",
+"dec": 4,
+"wrong": [
+"p*(1-p)**(n-1)",
+"1-(1-p)**n",
+"n*p"
+],
+"solution": [
+"Binomial: P(X = 1) = C(n,1)p(1 − p)^{n−1}",
+"= [[n]]([[p]])([[1-p|2]])^{[[n-1]]} = [[n*p*(1-p)**(n-1)|4]]"
+],
+"ref": "Mathematics: binomial distribution"
+},
+{
+"id": "MA16",
+"topic": "math",
+"sub": "Statistics",
+"diff": 3,
+"params": {
+"y1": [
+2,
+6,
+1
+],
+"y2": [
+5,
+9,
+1
+],
+"y3": [
+7,
+12,
+1
+],
+"y4": [
+10,
+15,
+1
+],
+"x0": [
+5,
+7,
+1
+]
+},
+"calc": {
+"b": "(4*(1*y1+2*y2+3*y3+4*y4)-10*(y1+y2+y3+y4))/(4*30-100)",
+"a": "(y1+y2+y3+y4)/4-(4*(1*y1+2*y2+3*y3+4*y4)-10*(y1+y2+y3+y4))/(4*30-100)*2.5"
+},
+"stem": "Least-squares regression is fitted to the points (1, [[y1]]), (2, [[y2]]), (3, [[y3]]), (4, [[y4]]). The predicted y at x = [[x0]] is most nearly:",
+"answer": "a+b*x0",
+"dec": 2,
+"wrong": [
+"y4+(y4-y3)*(x0-4)",
+"(y1+y2+y3+y4)/4*x0/2.5",
+"a+b*(x0-1)"
+],
+"solution": [
+"Σx = 10, Σx² = 30, Σy = [[y1+y2+y3+y4]], Σxy = [[y1+2*y2+3*y3+4*y4]]",
+"Slope b = (nΣxy − ΣxΣy)/(nΣx² − (Σx)²) = [[b|4]]",
+"Intercept a = ȳ − b·x̄ = [[a|4]]",
+"ŷ([[x0]]) = [[a+b*x0|2]]"
+],
+"ref": "Mathematics: linear regression"
+},
+{
+"id": "MA17",
+"topic": "math",
+"sub": "Linear algebra",
+"diff": 2,
+"params": {
+"a": [
+1,
+6,
+1
+],
+"b": [
+-4,
+4,
+1
+],
+"c": [
+-4,
+4,
+1
+],
+"d": [
+1,
+6,
+1
+]
+},
+"where": "a*d-b*c!=0",
+"stem": "The determinant of the 2×2 matrix [[a]] [[b]] / [[c]] [[d]] (rows separated by /) is:",
+"answer": "a*d-b*c",
+"dec": 0,
+"wrong": [
+"a*d+b*c",
+"a*b-c*d",
+"a*c-b*d",
+"b*c-a*d"
+],
+"solution": [
+"det = ad − bc = [[a]]([[d]]) − ([[b]])([[c]]) = [[a*d-b*c]]"
+],
+"ref": "Mathematics: matrices, determinants"
+},
+{
+"id": "MA18",
+"topic": "math",
+"sub": "Linear algebra",
+"diff": 2,
+"params": {
+"x": [
+-3,
+5,
+1
+],
+"y": [
+-3,
+5,
+1
+],
+"z": [
+-3,
+5,
+1
+]
+},
+"stem": "Solve: x + y + z = [[x+y+z]], 2x − y + z = [[2*x-y+z]], x + 2y − z = [[x+2*y-z]]. The value of x is:",
+"answer": "x",
+"dec": 0,
+"wrong": [
+"y",
+"z",
+"x+1"
+],
+"where": "x!=y && x!=z && y!=z && y!=x+1 && z!=x+1",
+"solution": [
+"Add eq. 1 and eq. 3: 2x + 3y = [[2*x+3*y]]. Subtract eq. 1 from eq. 2: x − 2y = [[x-2*y]]",
+"Solving: x = [[x]], y = [[y]], z = [[z]]",
+"Shortcut on the exam: plug each answer triple back in."
+],
+"ref": "Mathematics: systems of linear equations"
+},
+{
+"id": "MA19",
+"topic": "math",
+"sub": "Numerical methods",
+"diff": 2,
+"params": {
+"a": [
+2,
+10,
+1
+]
+},
+"calc": {
+"x1": "a/2",
+"x2": "(a/2+a/(a/2))/2"
+},
+"stem": "Newton's method is used to find √[[a]] by solving f(x) = x² − [[a]] = 0, starting at x₀ = [[a/2]]. The value after two iterations, x₂, is most nearly:",
+"answer": "(x2+a/x2)/2",
+"dec": 4,
+"wrong": [
+"x2",
+"sqrt(a)+0.1",
+"(x1+a/x1)/4"
+],
+"where": "a!=4 && a!=2",
+"solution": [
+"x_{n+1} = x_{n} − f/f′ = (x_{n} + a/x_{n})/2",
+"x₁ = [[x2|4]]",
+"x₂ = [[(x2+a/x2)/2|4]]  (exact √[[a]] = [[sqrt(a)|4]])"
+],
+"ref": "Mathematics: numerical methods (Newton's method)"
+},
+{
+"id": "MA20",
+"topic": "math",
+"sub": "Statistics",
+"diff": 1,
+"stem": "Seven slump tests give 3, 4, 4, 5, 6, 7 and 9 in. Which statement is correct?",
+"choices": [
+"Median = 5 in., mode = 4 in.",
+"Median = 4 in., mode = 5 in.",
+"Median = 5.4 in., mode = 4 in.",
+"Median = 5 in., mode = 5.4 in."
+],
+"correct": 0,
+"solution": [
+"Sorted list, middle (4th) value = 5 → median",
+"Most frequent value = 4 → mode",
+"Mean = 38/7 = 5.43"
+],
+"ref": "Mathematics: measures of central tendency"
+}
+]

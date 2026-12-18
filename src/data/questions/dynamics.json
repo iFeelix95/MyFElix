@@ -1,0 +1,707 @@
+[
+{
+"id": "DY01",
+"topic": "dynamics",
+"sub": "Kinematics",
+"diff": 1,
+"params": {
+"v": [
+30,
+70,
+5
+],
+"a": [
+8,
+16,
+1
+]
+},
+"stem": "A car traveling at [[v]] mph brakes with a constant deceleration of [[a]] ft/s². The braking distance is most nearly:",
+"answer": "(v*1.467)**2/(2*a)",
+"unit": "ft",
+"dec": 0,
+"wrong": [
+"v**2/(2*a)",
+"(v*1.467)**2/a",
+"(v*1.467)/a"
+],
+"solution": [
+"v = [[v]] mph × 1.467 = [[v*1.467|2]] ft/s",
+"d = v²/(2a) = [[(v*1.467)**2|0]]/(2·[[a]]) = [[(v*1.467)**2/(2*a)|0]] ft"
+],
+"ref": "Dynamics: constant acceleration"
+},
+{
+"id": "DY02",
+"topic": "dynamics",
+"sub": "Kinematics",
+"diff": 2,
+"params": {
+"v": [
+40,
+70,
+5
+],
+"f": [
+0.3,
+0.6,
+0.05
+],
+"G": [
+2,
+6,
+1
+]
+},
+"stem": "A truck going [[v]] mph brakes on a [[G]]% downgrade. The coefficient of friction is [[f]]. Neglecting reaction time, the time to stop is most nearly:",
+"answer": "v*1.467/(32.2*(f-G/100))",
+"unit": "s",
+"dec": 2,
+"wrong": [
+"v*1.467/(32.2*(f+G/100))",
+"v*1.467/(32.2*f)",
+"v/(32.2*(f-G/100))"
+],
+"solution": [
+"Downgrade reduces the deceleration: a ≈ g(f − G) = 32.2([[f]] − [[G/100]]) = [[32.2*(f-G/100)|2]] ft/s²",
+"t = v/a = [[v*1.467|2]]/[[32.2*(f-G/100)|2]] = [[v*1.467/(32.2*(f-G/100))|2]] s"
+],
+"ref": "Dynamics: kinetics, friction on a grade"
+},
+{
+"id": "DY03",
+"topic": "dynamics",
+"sub": "Kinematics",
+"diff": 1,
+"params": {
+"v": [
+10,
+40,
+2
+],
+"th": [
+20,
+70,
+5
+]
+},
+"where": "th!=45",
+"stem": "A projectile is launched at [[v]] m/s at [[th]]° above the horizontal from level ground. Neglecting air resistance, its horizontal range is most nearly:",
+"answer": "v**2*sind(2*th)/9.81",
+"unit": "m",
+"dec": 1,
+"wrong": [
+"v**2*sind(th)/9.81",
+"v**2/9.81",
+"2*v**2*sind(2*th)/9.81"
+],
+"solution": [
+"R = v₀² sin 2θ/g = [[v**2]] × sin [[2*th]]°/9.81 = [[v**2*sind(2*th)/9.81|1]] m"
+],
+"ref": "Dynamics: projectile motion"
+},
+{
+"id": "DY04",
+"topic": "dynamics",
+"sub": "Kinematics",
+"diff": 1,
+"params": {
+"v": [
+10,
+40,
+2
+],
+"th": [
+30,
+80,
+5
+]
+},
+"stem": "A ball is thrown at [[v]] m/s at [[th]]° above horizontal. The maximum height above the launch point is most nearly:",
+"answer": "(v*sind(th))**2/(2*9.81)",
+"unit": "m",
+"dec": 2,
+"wrong": [
+"v**2/(2*9.81)",
+"(v*cosd(th))**2/(2*9.81)",
+"(v*sind(th))**2/9.81"
+],
+"solution": [
+"At the top the vertical velocity is zero: h = (v₀ sin θ)²/(2g)",
+"= ([[v*sind(th)|3]])²/19.62 = [[(v*sind(th))**2/19.62|2]] m"
+],
+"ref": "Dynamics: projectile motion"
+},
+{
+"id": "DY05",
+"topic": "dynamics",
+"sub": "Kinematics",
+"diff": 2,
+"params": {
+"n": [
+600,
+3600,
+100
+],
+"al": [
+5,
+40,
+5
+]
+},
+"stem": "A flywheel spinning at [[n]] rpm decelerates uniformly at [[al]] rad/s². The time to stop is most nearly:",
+"answer": "n*2*pi/60/al",
+"unit": "s",
+"dec": 1,
+"wrong": [
+"n/al",
+"n/60/al",
+"(n*2*pi/60)**2/(2*al)"
+],
+"solution": [
+"ω₀ = [[n]] × 2π/60 = [[n*2*pi/60|2]] rad/s",
+"t = ω₀/α = [[n*2*pi/60/al|1]] s"
+],
+"ref": "Dynamics: rotation with constant angular acceleration"
+},
+{
+"id": "DY06",
+"topic": "dynamics",
+"sub": "Kinetics",
+"diff": 1,
+"params": {
+"v": [
+20,
+60,
+5
+],
+"f": [
+0.15,
+0.4,
+0.05
+]
+},
+"stem": "A car rounds an unbanked (flat) curve at [[v]] mph. The available side friction is [[f]]. The minimum curve radius to avoid skidding is most nearly:",
+"answer": "(v*1.467)**2/(32.2*f)",
+"unit": "ft",
+"dec": 0,
+"wrong": [
+"v**2/(32.2*f)",
+"(v*1.467)**2/(2*32.2*f)",
+"v**2/(15*f)*1.5"
+],
+"solution": [
+"Friction supplies the centripetal force: μmg = mv²/R → R = v²/(gμ)",
+"R = [[(v*1.467)**2|0]]/(32.2 × [[f]]) = [[(v*1.467)**2/(32.2*f)|0]] ft"
+],
+"ref": "Dynamics: normal and tangential acceleration"
+},
+{
+"id": "DY07",
+"topic": "dynamics",
+"sub": "Kinetics",
+"diff": 2,
+"params": {
+"v": [
+30,
+70,
+5
+],
+"R": [
+300,
+1500,
+100
+]
+},
+"stem": "A curve of radius [[R]] ft is to be banked so that a car at [[v]] mph needs no side friction. The required bank angle is most nearly:",
+"answer": "atand((v*1.467)**2/(32.2*R))",
+"unit": "°",
+"dec": 2,
+"wrong": [
+"atand(v**2/(32.2*R))",
+"asind((v*1.467)**2/(32.2*R))",
+"atand((v*1.467)**2/(R))"
+],
+"where": "(v*1.467)**2/(32.2*R)<0.9",
+"solution": [
+"tan θ = v²/(gR) = [[(v*1.467)**2|0]]/(32.2 × [[R]]) = [[(v*1.467)**2/(32.2*R)|4]]",
+"θ = [[atand((v*1.467)**2/(32.2*R))|2]]°"
+],
+"ref": "Dynamics: banked curves"
+},
+{
+"id": "DY08",
+"topic": "dynamics",
+"sub": "Kinetics",
+"diff": 1,
+"params": {
+"m": [
+10,
+100,
+5
+],
+"P": [
+100,
+600,
+20
+],
+"mu": [
+0.1,
+0.4,
+0.05
+]
+},
+"where": "P>mu*m*9.81*1.2",
+"stem": "A [[m]] kg crate is pulled horizontally across a floor by a [[P]] N force. The coefficient of kinetic friction is [[mu]]. The acceleration of the crate is most nearly:",
+"answer": "(P-mu*m*9.81)/m",
+"unit": "m/s²",
+"dec": 2,
+"wrong": [
+"P/m",
+"(P+mu*m*9.81)/m",
+"(P-mu*m)/m"
+],
+"solution": [
+"Friction = μmg = [[mu*m*9.81|1]] N",
+"a = (P − μmg)/m = [[(P-mu*m*9.81)/m|2]] m/s²"
+],
+"ref": "Dynamics: Newton's second law"
+},
+{
+"id": "DY09",
+"topic": "dynamics",
+"sub": "Kinetics",
+"diff": 2,
+"params": {
+"m1": [
+5,
+30,
+1
+],
+"m2": [
+2,
+20,
+1
+]
+},
+"where": "m1>m2",
+"stem": "Two masses, [[m1]] kg and [[m2]] kg, hang on either side of a frictionless, massless pulley. The acceleration of the system is most nearly:",
+"answer": "(m1-m2)*9.81/(m1+m2)",
+"unit": "m/s²",
+"dec": 2,
+"wrong": [
+"(m1-m2)*9.81/m1",
+"9.81*m2/(m1+m2)",
+"(m1-m2)*9.81/m2"
+],
+"solution": [
+"Net driving force = (m₁ − m₂)g; total mass moved = m₁ + m₂",
+"a = [[m1-m2]](9.81)/[[m1+m2]] = [[(m1-m2)*9.81/(m1+m2)|2]] m/s²"
+],
+"ref": "Dynamics: connected bodies"
+},
+{
+"id": "DY10",
+"topic": "dynamics",
+"sub": "Kinetics",
+"diff": 3,
+"params": {
+"m1": [
+5,
+20,
+1
+],
+"m2": [
+5,
+20,
+1
+],
+"th": [
+15,
+40,
+5
+],
+"mu": [
+0.1,
+0.3,
+0.05
+]
+},
+"calc": {
+"a": "9.81*(m2-m1*sind(th)-mu*m1*cosd(th))/(m1+m2)"
+},
+"where": "9.81*(m2-m1*sind(th)-mu*m1*cosd(th))/(m1+m2)>0.3",
+"stem": "Block 1 ([[m1]] kg) sits on a [[th]]° incline (μ_{k} = [[mu]]) and is tied by a cord over a frictionless pulley at the top to block 2 ([[m2]] kg), which hangs freely. Block 2 descends. The acceleration is most nearly:",
+"answer": "a",
+"unit": "m/s²",
+"dec": 2,
+"wrong": [
+"9.81*(m2-m1*sind(th))/(m1+m2)",
+"9.81*(m2-m1*sind(th)+mu*m1*cosd(th))/(m1+m2)",
+"9.81*(m2-m1*sind(th)-mu*m1*cosd(th))/m2"
+],
+"solution": [
+"Driving: m₂g = [[m2*9.81|1]] N; resisting: m₁g sin θ + μm₁g cos θ = [[9.81*m1*(sind(th)+mu*cosd(th))|1]] N",
+"a = (net force)/(m₁ + m₂) = [[a|2]] m/s²"
+],
+"ref": "Dynamics: connected bodies with friction"
+},
+{
+"id": "DY11",
+"topic": "dynamics",
+"sub": "Work and energy",
+"diff": 1,
+"params": {
+"m": [
+0.5,
+5,
+0.5
+],
+"v": [
+2,
+10,
+1
+],
+"k": [
+200,
+2000,
+100
+]
+},
+"stem": "A [[m]] kg block sliding at [[v]] m/s on a frictionless surface hits a spring with k = [[k]] N/m. The maximum spring compression is most nearly:",
+"answer": "v*sqrt(m/k)*1000",
+"unit": "mm",
+"dec": 0,
+"wrong": [
+"m*v**2/k*1000",
+"v*sqrt(m/(2*k))*1000",
+"m*v/k*1000"
+],
+"solution": [
+"½mv² = ½kx²  →  x = v√(m/k)",
+"x = [[v]]√([[m]]/[[k]]) = [[v*sqrt(m/k)|4]] m = [[v*sqrt(m/k)*1000|0]] mm"
+],
+"ref": "Dynamics: work-energy, springs"
+},
+{
+"id": "DY12",
+"topic": "dynamics",
+"sub": "Work and energy",
+"diff": 1,
+"params": {
+"W": [
+500,
+5000,
+250
+],
+"v": [
+1,
+10,
+0.5
+],
+"eta": [
+70,
+95,
+5
+]
+},
+"stem": "A hoist lifts [[W]] lb at a constant [[v]] ft/s. The motor efficiency is [[eta]]%. The required motor input power is most nearly:",
+"answer": "W*v/550/(eta/100)",
+"unit": "hp",
+"dec": 2,
+"wrong": [
+"W*v/550",
+"W*v/550*(eta/100)",
+"W*v/746/(eta/100)"
+],
+"solution": [
+"Output power = Wv = [[W*v]] ft-lb/s = [[W*v/550|3]] hp",
+"Input = output/efficiency = [[W*v/550/(eta/100)|2]] hp"
+],
+"ref": "Dynamics: power and efficiency"
+},
+{
+"id": "DY13",
+"topic": "dynamics",
+"sub": "Impulse and momentum",
+"diff": 1,
+"params": {
+"m": [
+0.1,
+2,
+0.1
+],
+"v1": [
+5,
+30,
+1
+],
+"v2": [
+2,
+20,
+1
+],
+"dt": [
+0.005,
+0.05,
+0.005
+]
+},
+"stem": "A [[m]] kg ball moving at [[v1]] m/s hits a wall and rebounds at [[v2]] m/s. Contact lasts [[dt]] s. The average force on the ball is most nearly:",
+"answer": "m*(v1+v2)/dt",
+"unit": "N",
+"dec": 0,
+"wrong": [
+"m*abs(v1-v2)/dt",
+"m*v1/dt",
+"m*(v1+v2)*dt"
+],
+"solution": [
+"Velocity reverses: Δv = [[v1]] − (−[[v2]]) = [[v1+v2]] m/s",
+"F = mΔv/Δt = [[m]]([[v1+v2]])/[[dt]] = [[m*(v1+v2)/dt|0]] N"
+],
+"ref": "Dynamics: impulse-momentum"
+},
+{
+"id": "DY14",
+"topic": "dynamics",
+"sub": "Impulse and momentum",
+"diff": 1,
+"params": {
+"m1": [
+1000,
+3000,
+100
+],
+"v1": [
+10,
+30,
+1
+],
+"m2": [
+1000,
+3000,
+100
+],
+"v2": [
+0,
+10,
+1
+]
+},
+"stem": "A [[m1]] kg car at [[v1]] m/s rear-ends a [[m2]] kg car moving at [[v2]] m/s in the same direction. They lock together. Their common speed right after impact is most nearly:",
+"answer": "(m1*v1+m2*v2)/(m1+m2)",
+"unit": "m/s",
+"dec": 2,
+"wrong": [
+"(v1+v2)/2",
+"m1*v1/(m1+m2)",
+"(m1*v1-m2*v2)/(m1+m2)"
+],
+"where": "v2>0 && m1!=m2",
+"solution": [
+"Momentum is conserved: m₁v₁ + m₂v₂ = (m₁ + m₂)v′",
+"v′ = ([[m1*v1]] + [[m2*v2]])/[[m1+m2]] = [[(m1*v1+m2*v2)/(m1+m2)|2]] m/s"
+],
+"ref": "Dynamics: conservation of momentum, plastic impact"
+},
+{
+"id": "DY15",
+"topic": "dynamics",
+"sub": "Impulse and momentum",
+"diff": 2,
+"params": {
+"h1": [
+1,
+4,
+0.5
+],
+"h2": [
+0.2,
+2,
+0.1
+]
+},
+"where": "h2<h1*0.9",
+"stem": "A ball dropped from [[h1]] m rebounds to [[h2]] m. The coefficient of restitution is most nearly:",
+"answer": "sqrt(h2/h1)",
+"dec": 3,
+"wrong": [
+"h2/h1",
+"1-h2/h1",
+"sqrt(1-h2/h1)"
+],
+"solution": [
+"v ∝ √h, so e = v_{after}/v_{before} = √(h₂/h₁)",
+"e = √([[h2]]/[[h1]]) = [[sqrt(h2/h1)|3]]"
+],
+"ref": "Dynamics: coefficient of restitution"
+},
+{
+"id": "DY16",
+"topic": "dynamics",
+"sub": "Mass moment of inertia",
+"diff": 2,
+"params": {
+"m1": [
+1,
+10,
+1
+],
+"L": [
+0.5,
+2,
+0.25
+],
+"m2": [
+0.5,
+5,
+0.5
+]
+},
+"stem": "A slender rod of mass [[m1]] kg and length [[L]] m is pinned at one end and carries a small [[m2]] kg mass at the other end. The mass moment of inertia about the pin is most nearly:",
+"answer": "m1*L**2/3+m2*L**2",
+"unit": "kg·m²",
+"dec": 3,
+"wrong": [
+"m1*L**2/12+m2*L**2",
+"(m1+m2)*L**2/3",
+"m1*L**2/3+m2*L**2/4"
+],
+"solution": [
+"Rod about its end: mL²/3 = [[m1*L**2/3|3]]",
+"Point mass at distance L: m₂L² = [[m2*L**2|3]]",
+"I = [[m1*L**2/3+m2*L**2|3]] kg·m²"
+],
+"ref": "Dynamics: mass moments of inertia"
+},
+{
+"id": "DY17",
+"topic": "dynamics",
+"sub": "Work and energy",
+"diff": 3,
+"params": {
+"L": [
+0.5,
+3,
+0.25
+]
+},
+"stem": "A uniform slender rod of length [[L]] m is pinned at one end and released from rest in a horizontal position. Its angular velocity as it swings through the vertical is most nearly:",
+"answer": "sqrt(3*9.81/L)",
+"unit": "rad/s",
+"dec": 2,
+"wrong": [
+"sqrt(2*9.81/L)",
+"sqrt(9.81/L)",
+"sqrt(6*9.81/L)"
+],
+"solution": [
+"Potential energy lost: mg(L/2)",
+"Rotational KE: ½I_{O}ω² with I_{O} = mL²/3",
+"mgL/2 = mL²ω²/6  →  ω = √(3g/L) = [[sqrt(3*9.81/L)|2]] rad/s"
+],
+"ref": "Dynamics: work-energy for rigid bodies"
+},
+{
+"id": "DY18",
+"topic": "dynamics",
+"sub": "Kinematics",
+"diff": 1,
+"params": {
+"v0": [
+0,
+20,
+2
+],
+"a": [
+1,
+5,
+0.5
+],
+"t": [
+3,
+15,
+1
+]
+},
+"stem": "A vehicle moving at [[v0]] m/s accelerates uniformly at [[a]] m/s² for [[t]] s. The distance traveled is most nearly:",
+"answer": "v0*t+a*t**2/2",
+"unit": "m",
+"dec": 1,
+"wrong": [
+"v0*t+a*t**2",
+"v0*t+a*t",
+"a*t**2/2"
+],
+"where": "v0>0",
+"solution": [
+"s = v₀t + ½at² = [[v0*t]] + [[a*t**2/2|1]] = [[v0*t+a*t**2/2|1]] m"
+],
+"ref": "Dynamics: constant acceleration"
+},
+{
+"id": "DY19",
+"topic": "dynamics",
+"sub": "Kinematics",
+"diff": 2,
+"params": {
+"v": [
+5,
+30,
+1
+]
+},
+"stem": "A wheel rolls without slipping; its center moves at [[v]] m/s. The speed of the point at the top of the wheel is most nearly:",
+"answer": "2*v",
+"unit": "m/s",
+"dec": 1,
+"wrong": [
+"v",
+"sqrt(2)*v",
+"0*v+0.0"
+],
+"solution": [
+"The contact point is the instantaneous center (speed 0)",
+"The top is 2r from it, the center r: v_{top} = 2v = [[2*v]] m/s"
+],
+"ref": "Dynamics: instantaneous center of rotation"
+},
+{
+"id": "DY20",
+"topic": "dynamics",
+"sub": "Kinetics",
+"diff": 2,
+"params": {
+"m": [
+0.2,
+2,
+0.1
+],
+"r": [
+0.5,
+2,
+0.25
+],
+"n": [
+30,
+120,
+10
+]
+},
+"stem": "A [[m]] kg mass whirls on a [[r]] m cord in a horizontal circle at [[n]] rpm. The tension in the cord (ignore gravity) is most nearly:",
+"answer": "m*(n*2*pi/60)**2*r",
+"unit": "N",
+"dec": 1,
+"wrong": [
+"m*(n/60)**2*r",
+"m*n**2*r",
+"m*(n*2*pi/60)*r"
+],
+"solution": [
+"ω = [[n]] × 2π/60 = [[n*2*pi/60|3]] rad/s",
+"T = mω²r = [[m]]([[n*2*pi/60|3]])²([[r]]) = [[m*(n*2*pi/60)**2*r|1]] N"
+],
+"ref": "Dynamics: centripetal force"
+}
+]
