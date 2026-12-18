@@ -71,5 +71,5 @@ and it runs full-screen like a native app, also offline.
 ## Android test build (.apk)
 
 The `Build Android APK` workflow wraps the app with [Capacitor](https://capacitorjs.com/) and builds a
-debug-signed APK. Pushing a tag like `v0.3.0` attaches the APK to a GitHub release. Download it on the phone,
+debug-signed APK on every push to `main` and attaches it to the GitHub release named after the version in `package.json`. Download it on the phone,
 open it, and allow installing apps from that source when Android asks.

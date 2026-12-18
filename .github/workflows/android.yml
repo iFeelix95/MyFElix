@@ -2,7 +2,7 @@ name: Build Android APK
 
 on:
   push:
-    tags: ['v*']
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -34,7 +34,9 @@ jobs:
         run: ./gradlew assembleDebug --no-daemon
       - name: Rename APK
         run: |
-          NAME="MyFElix-${GITHUB_REF_NAME//\//-}.apk"
+          VERSION=$(node -p "require('./package.json').version")
+          NAME="MyFElix-v$VERSION.apk"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           cp android/app/build/outputs/apk/debug/app-debug.apk "$NAME"
           echo "APK=$NAME" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
@@ -42,11 +44,13 @@ jobs:
           name: MyFElix-apk
           path: ${{ env.APK }}
       - name: Attach to release
-        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ env.VERSION }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
           files: ${{ env.APK }}
-          name: MyFElix ${{ github.ref_name }} (Android test build)
+          name: MyFElix v${{ env.VERSION }} (Android test build)
           body: |
             Test build for Android (debug-signed, not from the Play Store).
             Download the .apk on your phone, open it and allow "Install unknown apps" for your browser or Files app when asked.
