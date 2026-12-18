@@ -1,0 +1,63 @@
+# MyFElix
+
+An interactive FE Civil exam prep app in the spirit of a question-bank trainer: practice with instant worked
+solutions, timed exam blocks at the real pace (110 questions in 5 h 20 min ≈ 2:55 per question), and progress
+tracking by subtopic.
+
+## Features
+
+- **Practice mode**: answer, check, and read the worked solution with an FE Reference Handbook pointer.
+- **Timed exam mode**: countdown, question navigator, flags, review and score at the end.
+- **Fresh numbers**: numeric questions are parameterized, so every attempt gets new values. You learn the method, not the answer.
+- **Progress**: accuracy and average time per subtopic, daily activity, error log with "redo mistakes".
+- **Smart sets**: all, unseen, weakest subtopics first, or only your open mistakes.
+- Works on desktop and phone, light and dark mode. Keyboard: 1–4 to answer, Enter to check/continue, ← → to move, F to flag.
+
+Progress is stored in the browser's localStorage, on the device you use.
+
+## Content
+
+Pilot: 90 original questions written in FE style (not copied from NCEES or any prep provider):
+
+| Knowledge area | Questions |
+| --- | --- |
+| Statics | 30 |
+| Mechanics of Materials | 30 |
+| Geotechnical Engineering | 30 |
+
+The other 11 knowledge areas of the NCEES FE Civil specification are listed in the app and marked "coming soon".
+
+## Question format
+
+Questions live in `src/data/questions/*.json`. A numeric question looks like this:
+
+```json
+{
+  "id": "ST04", "topic": "statics", "sub": "Equilibrium", "diff": 1,
+  "params": { "P": [10, 40, 2], "L": [20, 40, 2], "a": [5, 15, 1] },
+  "calc": { "RB": "P*a/L" },
+  "stem": "... a load P = [[P]] kips acts [[a]] ft from A ...",
+  "answer": "RB", "unit": "kips", "dec": 2,
+  "wrong": ["P*(L-a)/L", "P/2", "P*a/(L-a)"],
+  "solution": ["R_{B} = P·a/L = [[RB|2]] kips"],
+  "ref": "Statics: equilibrium of rigid bodies"
+}
+```
+
+- `params`: `[min, max, step]` ranges; `calc`: derived values; `where`: optional constraint.
+- `[[expr|dec]]` inserts a computed value; `_{}` and `^{}` render subscripts and superscripts.
+- `wrong`: distractors built from typical mistakes. Choices are sorted ascending, like on the exam.
+- Conceptual questions use `choices` plus `correct` instead.
+- Helpers: `sind`, `cosd`, `tand`, `atand`, `sqrt`, `log10`, `ln`, `exp`, `pi`, `round`, ...
+
+Run `npm run validate` after editing questions: it renders 400 parameter sets per question and checks that
+every instance has four distinct choices and exactly one correct answer.
+
+## Develop
+
+```bash
+npm install
+npm run dev       # local dev server
+npm run validate  # check all questions
+npm run build     # static build in dist/
+```
