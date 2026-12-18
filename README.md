@@ -67,3 +67,9 @@ npm run build     # static build in dist/
 The app is deployed to GitHub Pages on every push to `main`
 (`https://ifeelix95.github.io/MyFElix/`). Open that link in Safari, tap **Share → Add to Home Screen**,
 and it runs full-screen like a native app, also offline.
+
+## Android test build (.apk)
+
+The `Build Android APK` workflow wraps the app with [Capacitor](https://capacitorjs.com/) and builds a
+debug-signed APK. Pushing a tag like `v0.3.0` attaches the APK to a GitHub release. Download it on the phone,
+open it, and allow installing apps from that source when Android asks.

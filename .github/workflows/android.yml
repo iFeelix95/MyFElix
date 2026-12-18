@@ -1,0 +1,53 @@
+name: Build Android APK
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm run validate
+      - run: npm run build
+      - name: Create Android project
+        run: |
+          npx cap add android
+          npx capacitor-assets generate --android --iconBackgroundColor '#1240e0' --splashBackgroundColor '#1240e0'
+          npx cap sync android
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - name: Rename APK
+        run: |
+          NAME="MyFElix-${GITHUB_REF_NAME//\//-}.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$NAME"
+          echo "APK=$NAME" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyFElix-apk
+          path: ${{ env.APK }}
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.APK }}
+          name: MyFElix ${{ github.ref_name }} (Android test build)
+          body: |
+            Test build for Android (debug-signed, not from the Play Store).
+            Download the .apk on your phone, open it and allow "Install unknown apps" for your browser or Files app when asked.
+            All questions are inside the app, so it works offline. Progress is stored on the phone.

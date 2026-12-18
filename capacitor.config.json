@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.ifeelix95.myfelix",
+  "appName": "MyFElix",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#ffffff" }
+}
