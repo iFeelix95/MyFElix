@@ -17,19 +17,19 @@ Progress is stored in the browser's localStorage, on the device you use.
 
 ## Content
 
-Pilot: 90 original questions written in FE style (not copied from NCEES or any prep provider):
+Pilot: 188 original question templates written in FE style (not copied from NCEES or any prep provider):
 
 | Knowledge area | Questions |
 | --- | --- |
-| Statics | 30 |
-| Mechanics of Materials | 30 |
-| Geotechnical Engineering | 30 |
+| Statics | 60 |
+| Mechanics of Materials | 61 |
+| Geotechnical Engineering | 67 |
 
 The other 11 knowledge areas of the NCEES FE Civil specification are listed in the app and marked "coming soon".
 
 ## Question format
 
-Questions live in `src/data/questions/*.json`. A numeric question looks like this:
+Questions live in `src/data/questions/*.json`. Coverage was checked against the NCEES FE Civil subtopics and an analysis of problem types in free practice sets; all question text, numbers and figures are original. A numeric question looks like this:
 
 ```json
 {

@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs'
 import { instantiate } from '../src/engine.js'
 
-const files = ['statics', 'mom', 'geotech']
+const files = ['statics', 'statics2', 'mom', 'mom2', 'geotech', 'geotech2']
 let errors = 0, total = 0
 const ids = new Set()
 for (const f of files) {

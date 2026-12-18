@@ -389,7 +389,7 @@ function Session({ s, update, finish, quit }) {
       <div className="prog"><span style={{ width: `${((isExam ? answered : Object.keys(s.checked).length) / insts.length) * 100}%` }} /></div>
 
       <div className={`qgrid ${isExam ? 'exam' : ''}`}>
-        <article className="qcard">
+        <article className={`qcard ${inst.fig ? 'wide' : ''}`}>
           <div className="qmeta">
             <span>{topicById[q.topic].name} · {q.sub}</span>
             <span className="diff" title="Difficulty">{'●'.repeat(q.diff)}{'○'.repeat(3 - q.diff)}</span>
@@ -399,8 +399,12 @@ function Session({ s, update, finish, quit }) {
               </button>
             )}
           </div>
-          <p className="stem"><Rich text={inst.stem} /></p>
-          <Figure fig={inst.fig} />
+          <p className="qnum">Question {i + 1}:</p>
+          <div className={`qbody ${inst.fig ? 'wide' : ''}`}>
+          <div>
+            <p className="stem"><Rich text={inst.stem} /></p>
+            <Figure fig={inst.fig} />
+          </div>
           <div className="choices" role="radiogroup">
             {inst.choices.map((c, k) => {
               let cls = 'choice'
@@ -413,6 +417,7 @@ function Session({ s, update, finish, quit }) {
                 </button>
               )
             })}
+          </div>
           </div>
 
           {checked && (

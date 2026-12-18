@@ -11,6 +11,13 @@ function Arrow({ x, y1, y2, head = 7 }) {
   )
 }
 
+function BlockArrow({ x, y1, y2 }) {
+  const w = 5, hw = 11, hl = 16
+  return (
+    <path className="blk" d={`M${x - w},${y1} H${x + w} V${y2 - hl} H${x + hw} L${x},${y2} L${x - hw},${y2 - hl} H${x - w} Z`} />
+  )
+}
+
 function Support({ s, X, y }) {
   const x = X(s.x)
   if (s.t === 'fixed') {
@@ -82,8 +89,8 @@ function Beam({ f }) {
       {f.supports?.map((s, i) => <Support key={i} s={s} X={X} y={y} />)}
       {f.loads?.map((l, i) => (
         <g key={i}>
-          <Arrow x={X(l.x)} y1={hasDist ? 14 : 44} y2={y - 6} head={9} />
-          <text x={X(l.x)} y={hasDist ? 9 : 36} className={`lbl ${X(l.x) > W - 110 ? 'e' : X(l.x) < 110 ? 's' : 'c'}`}>{l.label}</text>
+          <BlockArrow x={X(l.x)} y1={hasDist ? 14 : 44} y2={y - 7} />
+          <text x={X(l.x) + (X(l.x) > W - 110 ? -16 : 16)} y={hasDist ? 26 : 56} className={`lbl ${X(l.x) > W - 110 ? 'e' : 's'}`}>{l.label}</text>
         </g>
       ))}
       {f.moments?.map((mo, i) => {
