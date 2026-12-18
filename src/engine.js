@@ -121,7 +121,7 @@ export function instantiate(q, seed) {
     const list = []
     const push = (v, correct) => {
       if (!Number.isFinite(v)) return
-      const text = fmt(v, q.dec) + unit
+      const text = q.unit === '$' ? (v < 0 ? '−$' + fmt(-v, q.dec) : '$' + fmt(v, q.dec)) : fmt(v, q.dec) + unit
       if (seen.has(text)) return
       seen.add(text)
       list.push({ v, text, correct })

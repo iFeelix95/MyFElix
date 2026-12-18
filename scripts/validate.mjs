@@ -1,7 +1,9 @@
 // Sanity checks for every question: run many random parameter sets and make sure
 // each instance renders, has 4 unique choices and exactly one correct answer.
 import { readFileSync, readdirSync } from 'node:fs'
+import katex from 'katex'
 import { instantiate } from '../src/engine.js'
+import { splitMath } from '../src/math.js'
 
 const dir = new URL('../src/data/questions/', import.meta.url)
 const files = readdirSync(dir).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).sort()
@@ -23,6 +25,11 @@ for (const f of files) {
         const inst = instantiate(q, s * 7919 + 1)
         const text = [inst.stem, ...inst.solution, ...inst.choices.map(c => c.text)].join(' ')
         if (/NaN|undefined|Infinity|\[\[/.test(text)) throw new Error('bad text: ' + text.slice(0, 200))
+        if (s < 20) for (const line of [inst.stem, ...inst.solution, ...inst.choices.map(c => c.text), q.ref]) {
+          for (const p of splitMath(line || '')) if (p.tex) {
+            try { katex.renderToString(p.tex, { throwOnError: true, strict: 'ignore' }) } catch (e) { throw new Error(`formula "${p.src}" does not render: ${e.message.slice(0, 80)}`) }
+          }
+        }
         if (inst.choices.length !== 4) throw new Error('choices ' + inst.choices.length)
         if (inst.choices.filter(c => c.correct).length !== 1) throw new Error('correct count')
         if (new Set(inst.choices.map(c => c.text)).size !== 4) throw new Error('dup choices')

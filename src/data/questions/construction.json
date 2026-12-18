@@ -34,7 +34,7 @@
 {"id":"CN09","topic":"construction","sub":"Productivity","diff":2,"params":{"T1":[20,80,1],"r":[0.75,0.95,0.01],"n":[4,32,1]},"where":"n!=8 && n!=16",
  "stem":"The first unit of a repetitive task takes [[T1]] hr. With a [[r]] learning curve (r per doubling), the time for unit [[n]] is most nearly:",
  "answer":"T1*n**(ln(r)/ln(2))","unit":"hr","dec":2,"wrong":["T1*r**n","T1*r*n**(ln(r)/ln(2))+T1*(1-r)","T1*n**(ln(r)/ln(10))"],
- "solution":["T_{n} = T₁ n^{b}, b = ln r/ln 2 = [[ln(r)/ln(2)|4]]","T_{[[n]]} = [[T1]] × [[n]]^{[[ln(r)/ln(2)|4]]} = [[T1*n**(ln(r)/ln(2))|2]] hr"],"ref":"Construction: learning curves"},
+ "solution":["T_{n} = T₁ n^{b}, b = ln(r)/ln(2) = [[ln(r)/ln(2)|4]]","T_{[[n]]} = [[T1]] × [[n]]^{[[ln(r)/ln(2)|4]]} = [[T1*n**(ln(r)/ln(2))|2]] hr"],"ref":"Construction: learning curves"},
 {"id":"CN10","topic":"construction","sub":"Quantity takeoff","diff":1,"params":{"L":[30,150,5],"W":[20,80,5],"t":[4,10,1],"w":[3,10,1]},
  "stem":"A slab on grade is [[L]] ft × [[W]] ft × [[t]] in. thick. Allowing [[w]]% for waste, the concrete to order is most nearly:",
  "answer":"L*W*t/12/27*(1+w/100)","unit":"CY","dec":1,"wrong":["L*W*t/12/27","L*W*t/27*(1+w/100)","L*W*t/12/9*(1+w/100)"],

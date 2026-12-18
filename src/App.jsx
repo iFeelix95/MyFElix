@@ -426,7 +426,7 @@ function Session({ s, update, finish, quit }) {
             <div className={`feedback ${inst.choices[chosen].correct ? 'ok' : 'no'}`}>
               <h3>{inst.choices[chosen].correct ? 'Correct.' : `Not quite. The answer is ${LETTERS[inst.answerIndex]}.`}</h3>
               <ol className="steps">
-                {inst.solution.map((st, k) => <li key={k}><Rich text={st} /></li>)}
+                {inst.solution.map((st, k) => <li key={k}><Rich text={st} display /></li>)}
               </ol>
               <p className="ref">Handbook: <Rich text={q.ref} /></p>
             </div>
@@ -559,7 +559,7 @@ function Results({ s, again, go }) {
                 <div className="rvb">
                   <p className="stem"><Rich text={r.inst.stem} /></p>
                   <Figure fig={r.inst.fig} />
-                  <ol className="steps">{r.inst.solution.map((st, k) => <li key={k}><Rich text={st} /></li>)}</ol>
+                  <ol className="steps">{r.inst.solution.map((st, k) => <li key={k}><Rich text={st} display /></li>)}</ol>
                   <p className="ref">Handbook: <Rich text={r.q.ref} /></p>
                 </div>
               )}
